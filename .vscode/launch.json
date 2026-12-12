@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI AI Engine (Python 3.12)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8001", "--reload"],
+      "cwd": "${workspaceFolder}/ai-engine",
+      "python": "${env:LOCALAPPDATA}\\mediscope-tools\\py312\\python.exe",
+      "justMyCode": true
+    },
+    {
+      "name": "Spring Boot Backend (Java 21)",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "com.mediscope.MediscopeApplication",
+      "projectName": "mediscope-backend",
+      "cwd": "${workspaceFolder}/backend/springboot-app"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #101819;
+    color: #eae6d3;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle laboratory scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #101819;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #19352f;
+    border-radius: 4px;
+    border: 1px solid rgba(83, 212, 222, 0.25);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22473f;
+  }
+}
+
+@layer components {
+  .lab-panel {
+    @apply rounded-xl border border-[#53D4DE]/20 bg-[#142224]/90 backdrop-blur-md shadow-lg;
+  }
+
+  .lab-panel-parchment {
+    @apply rounded-xl border border-[#D8D2B5]/30 bg-[#192826]/95 shadow-lg;
+    background-image: radial-gradient(circle at 15% 15%, rgba(216, 210, 181, 0.08), transparent 55%);
+  }
+
+  .lab-blueprint-bg {
+    background-color: #101819;
+    background-image:
+      linear-gradient(to right, rgba(83, 212, 222, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(83, 212, 222, 0.055) 1px, transparent 1px),
+      radial-gradient(ellipse at top, rgba(25, 53, 47, 0.55), transparent 70%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+  }
+
+  .btn-science {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#A8D96C] px-4 py-2.5 text-sm font-semibold text-[#101819] transition-all hover:bg-[#BCE884] focus:outline-none focus:ring-2 focus:ring-[#A8D96C]/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-cyan {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#53D4DE]/45 bg-[#19352F]/80 px-4 py-2.5 text-sm font-medium text-[#53D4DE] transition-all hover:border-[#53D4DE] hover:bg-[#19352F] focus:outline-none focus:ring-2 focus:ring-[#53D4DE]/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8A64D]/50 bg-[#E8A64D]/15 px-4 py-2.5 text-sm font-medium text-[#E8A64D] transition-all hover:bg-[#E8A64D]/25 focus:outline-none focus:ring-2 focus:ring-[#E8A64D]/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .lab-input {
+    @apply w-full rounded-lg border border-[#53D4DE]/25 bg-[#0D1415] px-3.5 py-2.5 text-sm text-[#EAE6D3] placeholder-[#D8D2B5]/45 transition-colors focus:border-[#53D4DE] focus:outline-none focus:ring-1 focus:ring-[#53D4DE]/50;
+  }
+
+  .heading-condensed {
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Respect reduced motion globally and via user setting class */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

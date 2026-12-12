@@ -1,0 +1,9 @@
+mediscope:
+  session-secret: test-session-secret-0123456789abcdef0123456789abcdef
+  cookie-secure: false
+  cookie-same-site: Lax
+  session-ttl-hours: 24
+  cors-allowed-origins: http://localhost:5173
+  internal-service-url: http://localhost:8001
+  internal-service-secret: test-internal-secret-987654321
+  callback-base-url: http://localhost:8080

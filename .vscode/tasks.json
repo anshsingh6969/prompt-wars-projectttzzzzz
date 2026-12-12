@@ -1,0 +1,78 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Mediscope: Start Frontend (Vite)",
+      "type": "shell",
+      "command": "npm.cmd run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mediscope: Start AI Engine (FastAPI)",
+      "type": "shell",
+      "command": "& \"$env:LOCALAPPDATA\\mediscope-tools\\py312\\python.exe\" -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload",
+      "options": {
+        "cwd": "${workspaceFolder}/ai-engine"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mediscope: Start Celery Worker",
+      "type": "shell",
+      "command": "& \"$env:LOCALAPPDATA\\mediscope-tools\\py312\\python.exe\" -m celery -A app.workers.celery_app worker --loglevel=info --pool=solo",
+      "options": {
+        "cwd": "${workspaceFolder}/ai-engine"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mediscope: Start Spring Boot Backend",
+      "type": "shell",
+      "command": "$env:JAVA_HOME=\"$env:LOCALAPPDATA\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2\"; $env:Path=\"$env:JAVA_HOME\\bin;$env:Path\"; mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/backend/springboot-app"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mediscope: Run All Tests",
+      "dependsOn": [
+        "Test Frontend",
+        "Test Python AI Engine",
+        "Test Spring Boot"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Test Frontend",
+      "type": "shell",
+      "command": "npm.cmd test",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      }
+    },
+    {
+      "label": "Test Python AI Engine",
+      "type": "shell",
+      "command": "& \"$env:LOCALAPPDATA\\mediscope-tools\\py312\\python.exe\" -m pytest -v -m \"not integration\"",
+      "options": {
+        "cwd": "${workspaceFolder}/ai-engine"
+      }
+    },
+    {
+      "label": "Test Spring Boot",
+      "type": "shell",
+      "command": "$env:JAVA_HOME=\"$env:LOCALAPPDATA\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2\"; $env:Path=\"$env:JAVA_HOME\\bin;$env:Path\"; mvn -B test",
+      "options": {
+        "cwd": "${workspaceFolder}/backend/springboot-app"
+      }
+    }
+  ]
+}

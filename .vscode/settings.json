@@ -1,0 +1,16 @@
+{
+  "jdk.jdkhome": "C:\\Users\\anshs\\AppData\\Local\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2",
+  "jdk.project.jdkhome": "C:\\Users\\anshs\\AppData\\Local\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2",
+  "java.jdt.ls.java.home": "C:\\Users\\anshs\\AppData\\Local\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:\\Users\\anshs\\AppData\\Local\\mediscope-tools\\jdk21\\jdk-21.0.13.1+2",
+      "default": true
+    }
+  ],
+  "python.defaultInterpreterPath": "C:\\Users\\anshs\\AppData\\Local\\mediscope-tools\\py312\\python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/ai-engine"
+  ]
+}

@@ -1,0 +1,30 @@
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Spring Boot / Maven
+backend/springboot-app/target/
+backend/springboot-app/.mvn/
+*.log
+
+# Python AI Engine
+ai-engine/.venv/
+ai-engine/.venv_std/
+ai-engine/.pydeps/
+ai-engine/**/__pycache__/
+ai-engine/.pytest_cache/
+*.pyc
+*.pyo
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
