@@ -91,7 +91,7 @@
     {
       "label": "Test Python AI Engine",
       "type": "shell",
-      "command": "python -m pytest -v -m \"not integration\"",
+      "command": "python -m pytest -v",
       "options": {
         "cwd": "${workspaceFolder}/ai-engine",
         "env": {
