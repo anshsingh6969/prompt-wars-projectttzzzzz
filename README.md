@@ -2,7 +2,7 @@
 
 > **"Rebuilding medical knowledge, one discovery at a time."**
 
-MEDISCOPE AI is a full-stack, AI-powered biomedical research intelligence platform combining real external web research (**TinyFish Web Agent SSE API**), multi-agent evidence analysis, cross-study contradiction detection, citation-locked report generation (**ReportLab PDF** + interactive web dossiers), and grounded conversational follow-ups.
+MEDISCOPE AI is a full-stack, AI-powered biomedical research intelligence platform combining real external web research (**TinyFish Web Agent SSE API**), multi-agent evidence analysis, cross-study contradiction detection, citation-locked report generation (**ReportLab PDF** + interactive web dossiers).
 
 ---
 
